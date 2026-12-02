@@ -1,4 +1,4 @@
-package com.mu.news.ui.theme
+package com.mu.news.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
