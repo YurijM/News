@@ -1,4 +1,4 @@
-package com.mu.news.data.remote
+package com.mu.news.data.remote.model
 
 import kotlinx.serialization.Serializable
 
