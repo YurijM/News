@@ -26,6 +26,6 @@ data class ArticleDbModel(
     val imageUrl: String?,
     val sourceName: String,
     val sourceUrl: String,
-    val publishedAt: String,
+    val publishedAt: Long,
     val topic: String
 )

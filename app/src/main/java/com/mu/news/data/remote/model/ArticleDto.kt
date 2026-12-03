@@ -1,13 +1,20 @@
 package com.mu.news.data.remote.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class ArticleDto(
-    val title: String = "",
+    @SerialName("description")
     val description: String? = "",
-    val url: String = "",
-    val urlToImage: String? = "",
+    @SerialName("publishedAt")
     val publishedAt: String = "",
+    @SerialName("source")
     val source: SourceDto = SourceDto(),
+    @SerialName("title")
+    val title: String = "",
+    @SerialName("url")
+    val url: String = "",
+    @SerialName("urlToImage")
+    val urlToImage: String? = "",
 )

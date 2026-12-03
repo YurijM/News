@@ -4,11 +4,11 @@ import com.mu.news.domain.entity.Article
 import kotlinx.coroutines.flow.Flow
 
 interface NewsRepository {
-    fun getSubscriptions(): Flow<List<String>>
-    fun getArticlesByTopics(topics: List<String>): Flow<List<Article>>
+    fun getAllSubscriptions(): Flow<List<String>>
     suspend fun addSubscription(topic: String)
-    suspend fun removeSubscription(topic: String)
-    suspend fun removeArticlesForSubscriptions(topics: List<String>)
     suspend fun updateArticlesForTopic(topic: String)
-    suspend fun updateSubscribedArticles()
+    suspend fun removeSubscription(topic: String)
+    suspend fun updateArticlesForAllSubscriptions()
+    fun getArticlesByTopics(topics: List<String>): Flow<List<Article>>
+    suspend fun clearAllArticles(topics: List<String>)
 }

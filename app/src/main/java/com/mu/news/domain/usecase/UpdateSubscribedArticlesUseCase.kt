@@ -4,7 +4,7 @@ import com.mu.news.domain.repository.NewsRepository
 import javax.inject.Inject
 
 class UpdateSubscribedArticlesUseCase @Inject constructor(
-    private val repository: NewsRepository
+    private val newsRepository: NewsRepository
 ) {
-    suspend operator fun invoke() = repository.updateSubscribedArticles()
+    suspend operator fun invoke() = newsRepository.updateArticlesForAllSubscriptions()
 }

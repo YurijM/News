@@ -24,29 +24,7 @@ interface DataModule {
     companion object {
         @Provides
         @Singleton
-        fun provideNewsDatabase(
-            @ApplicationContext context: Context
-        ): NewsDatabase {
-            return Room.databaseBuilder(
-                context = context,
-                klass = NewsDatabase::class.java,
-                name = "news"
-            )
-                .fallbackToDestructiveMigration((true))
-                .build()
-        }
-
-        @Provides
-        @Singleton
-        fun provideNewsDao(
-            database: NewsDatabase
-        ): NewsDao {
-            return database.newsDao()
-        }
-
-        @Provides
-        @Singleton
-        fun provideNewsJson(): Json {
+        fun provideJson(): Json {
             return Json {
                 ignoreUnknownKeys = true
                 coerceInputValues = true
@@ -58,9 +36,9 @@ interface DataModule {
         fun provideConverterFactory(
             json: Json
         ): Converter.Factory {
-           return json.asConverterFactory(
-               "application/json".toMediaType()
-           )
+            return json.asConverterFactory(
+                "application/json".toMediaType()
+            )
         }
 
         @Provides
@@ -68,7 +46,7 @@ interface DataModule {
         fun provideRetrofit(
             converterFactory: Converter.Factory
         ): Retrofit {
-           return Retrofit.Builder()
+            return Retrofit.Builder()
                 .baseUrl("https://newsapi.org/")
                 .addConverterFactory(converterFactory)
                 .build()
@@ -76,10 +54,30 @@ interface DataModule {
 
         @Provides
         @Singleton
-        fun provideNewsApiService(
+        fun provideApiService(
             retrofit: Retrofit
         ): NewsApiService {
             return retrofit.create()
         }
+
+        @Provides
+        @Singleton
+        fun provideNewsDatabase(
+            @ApplicationContext context: Context
+        ): NewsDatabase {
+            return Room.databaseBuilder(
+                context = context,
+                klass = NewsDatabase::class.java,
+                name = "news"
+            )
+                .fallbackToDestructiveMigration(true)
+                .build()
+        }
+
+        @Provides
+        @Singleton
+        fun provideNewsDao(
+            database: NewsDatabase
+        ): NewsDao = database.newsDao()
     }
 }
