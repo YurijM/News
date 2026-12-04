@@ -5,6 +5,9 @@ import androidx.room.Room
 import com.mu.news.data.local.NewsDatabase
 import com.mu.news.data.local.dao.NewsDao
 import com.mu.news.data.remote.api.NewsApiService
+import com.mu.news.data.repository.NewsRepositoryImpl
+import com.mu.news.domain.repository.NewsRepository
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,6 +24,12 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 interface DataModule {
+    @Binds
+    @Singleton
+    fun newsRepository(
+        impl: NewsRepositoryImpl
+    ): NewsRepository
+
     companion object {
         @Provides
         @Singleton
