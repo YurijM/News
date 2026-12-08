@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -25,6 +26,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -75,7 +77,7 @@ fun SubscriptionScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = 16.dp),
             contentPadding = innerPadding,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -97,6 +99,40 @@ fun SubscriptionScreen(
                         viewModel.processCommand(SubscriptionCommand.RemoveSubscription(it))
                     }
                 )
+            }
+            if (state.articles.isNotEmpty()) {
+                item {
+                    HorizontalDivider()
+                }
+                item {
+                    Text(
+                        text = stringResource(R.string.article_count, state.articles.size),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                item {
+                    HorizontalDivider()
+                }
+                items(
+                    items = state.articles,
+                    key = { it.sourceUrl }
+                ) { article ->
+                    ArticleCard(article = article)
+                }
+            } else if (state.subscriptions.isNotEmpty()) {
+                item {
+                    HorizontalDivider()
+                }
+                item {
+                    Text(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        text = stringResource(R.string.no_articles_for_selected_subscriptions),
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
     }
@@ -121,29 +157,32 @@ private fun TopBar(
                 modifier = Modifier
                     .clip(CircleShape)
                     .clickable {
-                        onRefreshDataClick
+                        onRefreshDataClick()
                     },
                 imageVector = Icons.Default.Refresh,
                 contentDescription = stringResource(R.string.data_refresh)
             )
+            Spacer(modifier = Modifier.width(16.dp))
             Icon(
                 modifier = Modifier
                     .clip(CircleShape)
                     .clickable {
-                        onClearArticlesClick
+                        onClearArticlesClick()
                     },
                 imageVector = Icons.Default.Clear,
                 contentDescription = stringResource(R.string.articles_clear)
             )
+            Spacer(modifier = Modifier.width(16.dp))
             Icon(
                 modifier = Modifier
                     .clip(CircleShape)
                     .clickable {
-                        onSettingClick
+                        onSettingClick()
                     },
                 imageVector = Icons.Default.Settings,
                 contentDescription = stringResource(R.string.Settings)
             )
+            Spacer(modifier = Modifier.width(16.dp))
         }
     )
 }
@@ -221,6 +260,8 @@ private fun Subscriptions(
             Text(stringResource(R.string.add_subscription))
         }
 
+        Spacer(modifier = Modifier.height(8.dp))
+
         if (subscriptions.isNotEmpty()) {
             Text(
                 text = stringResource(R.string.subscription_count, subscriptions.size),
@@ -232,7 +273,7 @@ private fun Subscriptions(
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                subscriptions.forEach() { topic, isSelected ->
+                subscriptions.forEach() { (topic, isSelected) ->
                     item(topic) {
                         SubscriptionChip(
                             topic = topic,
@@ -260,7 +301,10 @@ private fun ArticleCard(
 ) {
     Card(
         modifier = modifier,
-        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        )
     ) {
         article.imageUrl?.let { imageUrl ->
             AsyncImage(
@@ -293,7 +337,7 @@ private fun ArticleCard(
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp),
                 text = article.description,
-                maxLines = 5,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
 
@@ -303,7 +347,7 @@ private fun ArticleCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = 24.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
@@ -315,7 +359,7 @@ private fun ArticleCard(
             Text(
                 text = article.publishedAt.toDate(),
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.primary
             )
         }
 
@@ -332,7 +376,6 @@ private fun ArticleCard(
                 onClick = {}
             ) {
                 Icon(
-                    //modifier = Modifier.size(16.dp),
                     imageVector = CustomIcons.OpenInNew,
                     contentDescription = stringResource(R.string.read_article)
                 )
@@ -345,7 +388,6 @@ private fun ArticleCard(
                 onClick = {}
             ) {
                 Icon(
-                    //modifier = Modifier.size(16.dp),
                     imageVector = Icons.Default.Share,
                     contentDescription = stringResource(R.string.share_article)
                 )

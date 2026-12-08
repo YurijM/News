@@ -10,6 +10,8 @@
     <string name="subscription_count">Subscriptions (%1$d)</string>
     <string name="no_subscriptions">No subscriptions</string>
     <string name="image_for_article">Image for article %1$s</string>
-    <string name="read_article">Read article</string>
-    <string name="share_article">Share article</string>
+    <string name="read_article">Read</string>
+    <string name="share_article">Share</string>
+    <string name="article_count">Articles (%1$d)</string>
+    <string name="no_articles_for_selected_subscriptions">No articles for selected subscriptions</string>
 </resources>

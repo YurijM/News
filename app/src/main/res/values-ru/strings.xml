@@ -11,6 +11,8 @@
     <string name="subscription_count">Подписки (%1$d)</string>
     <string name="no_subscriptions">Подписок нет</string>
     <string name="image_for_article">Катинка для статьи %1$s</string>
-    <string name="read_article">Прочитать статью</string>
-    <string name="share_article">Поделиться статьёй</string>
+    <string name="read_article">Прочитать</string>
+    <string name="share_article">Поделиться</string>
+    <string name="article_count">Статьи (%1$d)</string>
+    <string name="no_articles_for_selected_subscriptions">Нет статей для выбранных подписок</string>
 </resources>
