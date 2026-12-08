@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">News</string>
+    <string name="news">News</string>
+    <string name="data_refresh">Data refresh</string>
+    <string name="articles_clear">Articles clear</string>
+    <string name="Settings">Settings</string>
+    <string name="subscription_delete">Subscription delete</string>
+    <string name="what_interests_you">What interests you?</string>
+    <string name="add_subscription">Add subscription</string>
+    <string name="subscription_count">Subscriptions (%1$d)</string>
+    <string name="no_subscriptions">No subscriptions</string>
+    <string name="image_for_article">Image for article %1$s</string>
+    <string name="read_article">Read article</string>
+    <string name="share_article">Share article</string>
 </resources>

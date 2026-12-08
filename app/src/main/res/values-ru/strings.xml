@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Новости</string>
+    <string name="news">Новости</string>
+    <string name="data_refresh">Обновление данных</string>
+    <string name="articles_clear">Очистка статей</string>
+    <string name="Settings">Настройки</string>
+    <string name="subscription_delete">Удаление подписки</string>
+    <string name="what_interests_you">Что Вас интересует?</string>
+    <string name="add_subscription">Добавить подписку</string>
+    <string name="subscription_count">Подписки (%1$d)</string>
+    <string name="no_subscriptions">Подписок нет</string>
+    <string name="image_for_article">Катинка для статьи %1$s</string>
+    <string name="read_article">Прочитать статью</string>
+    <string name="share_article">Поделиться статьёй</string>
+</resources>
