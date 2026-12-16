@@ -3,6 +3,7 @@ package com.mu.news.data.mapper
 import com.mu.news.data.local.model.ArticleDbModel
 import com.mu.news.data.remote.model.NewsResponseDto
 import com.mu.news.domain.entity.Article
+import com.mu.news.domain.entity.Interval
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -36,4 +37,8 @@ fun List<ArticleDbModel>.toEntities(): List<Article> {
             publishedAt = it.publishedAt
         )
     }.distinct()
+}
+
+fun Int.toInterval(): Interval {
+    return Interval.entries.first { it.minutes == this }
 }

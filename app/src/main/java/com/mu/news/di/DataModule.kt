@@ -7,7 +7,9 @@ import com.mu.news.data.local.NewsDatabase
 import com.mu.news.data.local.dao.NewsDao
 import com.mu.news.data.remote.api.NewsApiService
 import com.mu.news.data.repository.NewsRepositoryImpl
+import com.mu.news.data.repository.SettingRepositoryImpl
 import com.mu.news.domain.repository.NewsRepository
+import com.mu.news.domain.repository.SettingRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -27,7 +29,13 @@ import javax.inject.Singleton
 interface DataModule {
     @Binds
     @Singleton
-    fun newsRepository(
+    fun bindSettingRepository(
+        impl: SettingRepositoryImpl
+    ): SettingRepository
+
+    @Binds
+    @Singleton
+    fun bindNewsRepository(
         impl: NewsRepositoryImpl
     ): NewsRepository
 

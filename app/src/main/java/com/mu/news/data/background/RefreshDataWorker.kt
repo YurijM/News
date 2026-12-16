@@ -5,7 +5,7 @@ import android.util.Log
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.mu.news.domain.usecase.UpdateSubscribedArticlesUseCase
+import com.mu.news.domain.usecase.news_usecase.UpdateSubscribedArticlesUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 

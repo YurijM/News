@@ -43,10 +43,14 @@ android {
 }
 
 dependencies {
+    // Data Store
+    implementation(libs.androidx.datastore.preferences)
+
     // WorkManager
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
+
     // Navigation
     implementation(libs.androidx.navigation.compose)
 

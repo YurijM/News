@@ -1,4 +1,4 @@
-package com.mu.news.domain.usecase
+package com.mu.news.domain.usecase.news_usecase
 
 import com.mu.news.domain.entity.Article
 import com.mu.news.domain.repository.NewsRepository
