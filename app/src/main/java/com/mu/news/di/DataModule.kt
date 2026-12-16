@@ -2,6 +2,7 @@ package com.mu.news.di
 
 import android.content.Context
 import androidx.room.Room
+import androidx.work.WorkManager
 import com.mu.news.data.local.NewsDatabase
 import com.mu.news.data.local.dao.NewsDao
 import com.mu.news.data.remote.api.NewsApiService
@@ -31,6 +32,12 @@ interface DataModule {
     ): NewsRepository
 
     companion object {
+        @Provides
+        @Singleton
+        fun provideWorkManager(
+            @ApplicationContext context: Context
+        ): WorkManager = WorkManager.getInstance(context)
+
         @Provides
         @Singleton
         fun provideJson(): Json {

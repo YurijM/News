@@ -19,8 +19,14 @@ daggerHilt = "2.61"
 daggerCompiler = "2.61"
 hiltNavigation = "1.4.0"
 serializationJson = "1.13.0"
+workRuntimeKtx = "2.12.0"
+hiltWork = "1.4.0"
 
 [libraries]
+#Work Manager
+androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtx" }
+androidx-hilt-compiler = { module = "androidx.hilt:hilt-compiler", version.ref = "hiltWork" }
+androidx-hilt-work = { module = "androidx.hilt:hilt-work", version.ref = "hiltWork" }
 #Lifecycle ViewModel
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycleRuntimeKtx" }
 #Coil
