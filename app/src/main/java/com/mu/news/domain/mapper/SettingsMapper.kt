@@ -1,4 +1,4 @@
-package com.mu.news.data.mapper
+package com.mu.news.domain.mapper
 
 import com.mu.news.domain.entity.RefreshConfig
 import com.mu.news.domain.entity.Setting
