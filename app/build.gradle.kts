@@ -43,6 +43,7 @@ android {
 }
 
 dependencies {
+    ksp(libs.kotlin.metadata.jvm)
     // Data Store
     implementation(libs.androidx.datastore.preferences)
 
