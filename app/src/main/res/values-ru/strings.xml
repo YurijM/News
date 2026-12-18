@@ -15,4 +15,7 @@
     <string name="share_article">Поделиться</string>
     <string name="article_count">Статьи (%1$d)</string>
     <string name="no_articles_for_selected_subscriptions">Нет статей для выбранных подписок</string>
+    <string name="new_articles">Новая статья</string>
+    <string name="new_articles_notification_title">Новая статья</string>
+    <string name="updated_subscriptions">Обновлены %1$d подписки: %2$s</string>
 </resources>

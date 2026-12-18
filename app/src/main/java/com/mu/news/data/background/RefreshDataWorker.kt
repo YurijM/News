@@ -13,12 +13,16 @@ import dagger.assisted.AssistedInject
 class RefreshDataWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted workerParameters: WorkerParameters,
-    private val updateSubscribedArticlesUseCase: UpdateSubscribedArticlesUseCase
+    private val updateSubscribedArticlesUseCase: UpdateSubscribedArticlesUseCase,
+    private val notificationHelper: NotificationHelper
 ): CoroutineWorker(context, workerParameters) {
     override suspend fun doWork(): Result {
         Log.d("News", "RefreshDataWorker Start")
         updateSubscribedArticlesUseCase()
         Log.d("News", "RefreshDataWorker Finish")
+
+        notificationHelper.showNewArticlesNotification(listOf("A", "B", "C"))
+
         return Result.success()
     }
 
